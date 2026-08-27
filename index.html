@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upfeerr</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <nav class="hub-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-main">UPF-EERR</span>
+                <span class="brand-sub">Campus Móstoles</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="viewport-wrapper">
+        
+       <header class="hub-hero-compact">
+            <h1 class="hub-title">Unidad de Procesos de Fabricación y Energías Renovables</h1>
+        </header>
+
+        <main class="hub-main-centered">
+            <div class="gateway-grid-dual">
+
+                <a href="Taller.html" class="gateway-box-link">
+                    <article class="gateway-box">
+                        <div class="box-bg-image" style="background-image: url('img/taller.jpg');"></div>
+                        <div class="box-overlay"></div>
+                        <div class="box-content">
+                            <h2 class="box-title">Taller Mecánico <span class="arrow">&rarr;</span></h2>
+                            <p class="box-desc">Proceso industrial de fabricación y ensamblaje de piezas mecánicas y estructuras.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="renovables.html" class="gateway-box-link">
+                    <article class="gateway-box">
+                        <div class="box-bg-image" style="background-image: url('img/Multimedia.jpg');"></div>
+                        <div class="box-overlay"></div>
+                        <div class="box-content">
+                            <h2 class="box-title">Energías Renovables <span class="arrow">&rarr;</span></h2>
+                            <p class="box-desc">Optimización, análisis de datos sostenibles y desarrollo de sistemas energéticos eficientes.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="#" class="gateway-box-link gateway-box-small" onclick="abrirModalAcceso(event)">
+                    <article class="gateway-box">
+                        <div class="box-bg-image" style="background-image: url('');"></div>
+                        <div class="box-overlay"></div>
+                        <div class="box-content">
+                            <h2 class="box-title">Autorizado taller <span class="arrow">&rarr;</span></h2>
+                            <p class="box-desc">Consulta la ficha técnica de cada equipo.</p>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="#" class="gateway-box-link gateway-box-small" onclick="abrirModalRenovables(event)">
+                    <article class="gateway-box">
+                        <div class="box-bg-image" style="background-image: url('');"></div>
+                        <div class="box-overlay"></div>
+                        <div class="box-content">
+                            <h2 class="box-title">Autorizado renovables <span class="arrow">&rarr;</span></h2>
+                            <p class="box-desc">Consultor de fichas tecnicas.</p>
+                        </div>
+                    </article>
+                </a>
+
+            </div>
+        </main>
+        
+    </div>
+
+    <footer class="hub-footer-compact">
+        <div class="container footer-flex">
+            <div class="footer-info">
+                <span class="footer-brand">URJC</span>
+                <p>Universidad Rey Juan Carlos &copy; 2026.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── Modal de acceso protegido (fuera del grid) ── -->
+    <div id="modalAcceso" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(17,24,39,0.75); z-index:1000; align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:12px; padding:40px 36px; width:100%; max-width:400px; box-shadow:0 20px 60px rgba(0,0,0,0.3); font-family:'Inter',-apple-system,sans-serif; position:relative;">
+            <button onclick="cerrarModal()" style="position:absolute; top:14px; right:18px; background:none; border:none; font-size:22px; color:#9ca3af; cursor:pointer; line-height:1;">&times;</button>
+            <div style="text-align:center; margin-bottom:28px;">
+                <div style="width:52px; height:52px; background:#fef2f2; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <h2 style="font-size:1.25rem; font-weight:700; color:#111827; margin-bottom:6px;">Acceso restringido</h2>
+                <p style="font-size:0.875rem; color:#6b7280;">Introduce tus credenciales para acceder al Buscador de Máquinas.</p>
+            </div>
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#374151; margin-bottom:6px; letter-spacing:0.03em;">USUARIO</label>
+                <input id="inputUsuario" type="text" placeholder="Nombre de usuario" autocomplete="username"
+                    style="width:100%; padding:10px 14px; border:1.5px solid #e5e7eb; border-radius:8px; font-size:0.95rem; font-family:inherit; color:#111827; outline:none; transition:border-color .2s;"
+                    onfocus="this.style.borderColor='#dc2626'" onblur="this.style.borderColor='#e5e7eb'"
+                    onkeydown="if(event.key==='Enter') document.getElementById('inputPassword').focus()">
+            </div>
+            <div style="margin-bottom:22px;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#374151; margin-bottom:6px; letter-spacing:0.03em;">CONTRASEÑA</label>
+                <input id="inputPassword" type="password" placeholder="Contraseña" autocomplete="current-password"
+                    style="width:100%; padding:10px 14px; border:1.5px solid #e5e7eb; border-radius:8px; font-size:0.95rem; font-family:inherit; color:#111827; outline:none; transition:border-color .2s;"
+                    onfocus="this.style.borderColor='#dc2626'" onblur="this.style.borderColor='#e5e7eb'"
+                    onkeydown="if(event.key==='Enter') verificarAcceso()">
+            </div>
+            <div id="mensajeError" style="display:none; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:10px 14px; margin-bottom:16px; font-size:0.875rem; color:#dc2626; text-align:center;"></div>
+            <button onclick="verificarAcceso()" id="btnAcceder"
+                style="width:100%; padding:12px; background:#dc2626; color:#fff; border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer; font-family:inherit; transition:background .2s;"
+                onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
+                Acceder
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const CREDENCIALES = {
+            "taller":    "f327ad925efb1ad95d764dd3732a1ffad22bb5d18f5228d54a419ba14378b9c2"
+        };
+        // ─────────────────────────────────────────────────────────────────────
+
+        async function sha256(mensaje) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(mensaje);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function abrirModalAcceso(e) {
+            e.preventDefault();
+            const modal = document.getElementById('modalAcceso');
+            modal.style.display = 'flex';
+            document.getElementById('inputUsuario').value = '';
+            document.getElementById('inputPassword').value = '';
+            document.getElementById('mensajeError').style.display = 'none';
+            setTimeout(() => document.getElementById('inputUsuario').focus(), 50);
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalAcceso').style.display = 'none';
+        }
+
+        async function verificarAcceso() {
+            const usuario  = document.getElementById('inputUsuario').value.trim().toLowerCase();
+            const password = document.getElementById('inputPassword').value;
+            const btn      = document.getElementById('btnAcceder');
+
+            if (!usuario || !password) {
+                mostrarError('Por favor, introduce usuario y contraseña.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Verificando...';
+
+            const hashIntroducido = await sha256(usuario + ':' + password);
+
+            if (CREDENCIALES[usuario] && CREDENCIALES[usuario] === hashIntroducido) {
+                sessionStorage.setItem('upf_buscador_auth', 'granted');
+                cerrarModal();
+                window.location.href = 'Buscador.html';
+            } else {
+                mostrarError('Usuario o contraseña incorrectos.');
+                document.getElementById('inputPassword').value = '';
+                document.getElementById('inputPassword').focus();
+                btn.disabled = false;
+                btn.textContent = 'Acceder';
+            }
+        }
+
+        function mostrarError(msg) {
+            const errorDiv = document.getElementById('mensajeError');
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+        }
+
+        document.getElementById('modalAcceso').addEventListener('click', function(e) {
+            if (e.target === this) cerrarModal();
+        });
+    </script>
+
+
+    <!-- ── Modal acceso Autorizado Renovables ── -->
+    <div id="modalRenovables" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(17,24,39,0.75); z-index:1000; align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:12px; padding:40px 36px; width:100%; max-width:400px; box-shadow:0 20px 60px rgba(0,0,0,0.3); font-family:'Inter',-apple-system,sans-serif; position:relative;">
+            <button onclick="cerrarModalRenovables()" style="position:absolute; top:14px; right:18px; background:none; border:none; font-size:22px; color:#9ca3af; cursor:pointer; line-height:1;">&times;</button>
+            <div style="text-align:center; margin-bottom:28px;">
+                <div style="width:52px; height:52px; background:#fef2f2; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <h2 style="font-size:1.25rem; font-weight:700; color:#111827; margin-bottom:6px;">Acceso restringido</h2>
+                <p style="font-size:0.875rem; color:#6b7280;">Introduce tus credenciales para acceder al Buscador de Renovables.</p>
+            </div>
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#374151; margin-bottom:6px; letter-spacing:0.03em;">USUARIO</label>
+                <input id="inputUsuarioR" type="text" placeholder="Nombre de usuario" autocomplete="username"
+                    style="width:100%; padding:10px 14px; border:1.5px solid #e5e7eb; border-radius:8px; font-size:0.95rem; font-family:inherit; color:#111827; outline:none; transition:border-color .2s;"
+                    onfocus="this.style.borderColor='#dc2626'" onblur="this.style.borderColor='#e5e7eb'"
+                    onkeydown="if(event.key==='Enter') document.getElementById('inputPasswordR').focus()">
+            </div>
+            <div style="margin-bottom:22px;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#374151; margin-bottom:6px; letter-spacing:0.03em;">CONTRASEÑA</label>
+                <input id="inputPasswordR" type="password" placeholder="Contraseña" autocomplete="current-password"
+                    style="width:100%; padding:10px 14px; border:1.5px solid #e5e7eb; border-radius:8px; font-size:0.95rem; font-family:inherit; color:#111827; outline:none; transition:border-color .2s;"
+                    onfocus="this.style.borderColor='#dc2626'" onblur="this.style.borderColor='#e5e7eb'"
+                    onkeydown="if(event.key==='Enter') verificarAccesoRenovables()">
+            </div>
+            <div id="mensajeErrorR" style="display:none; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:10px 14px; margin-bottom:16px; font-size:0.875rem; color:#dc2626; text-align:center;"></div>
+            <button onclick="verificarAccesoRenovables()" id="btnAccederR"
+                style="width:100%; padding:12px; background:#dc2626; color:#fff; border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer; font-family:inherit; transition:background .2s;"
+                onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
+                Acceder
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function abrirModalRenovables(e) {
+            e.preventDefault();
+            const modal = document.getElementById('modalRenovables');
+            modal.style.display = 'flex';
+            document.getElementById('inputUsuarioR').value = '';
+            document.getElementById('inputPasswordR').value = '';
+            document.getElementById('mensajeErrorR').style.display = 'none';
+            setTimeout(() => document.getElementById('inputUsuarioR').focus(), 50);
+        }
+
+        function cerrarModalRenovables() {
+            document.getElementById('modalRenovables').style.display = 'none';
+        }
+
+        async function verificarAccesoRenovables() {
+            const usuario  = document.getElementById('inputUsuarioR').value.trim().toLowerCase();
+            const password = document.getElementById('inputPasswordR').value;
+            const btn      = document.getElementById('btnAccederR');
+
+            if (!usuario || !password) {
+                mostrarErrorR('Por favor, introduce usuario y contraseña.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Verificando...';
+
+            const hashIntroducido = await sha256(usuario + ':' + password);
+
+            if (CREDENCIALES[usuario] && CREDENCIALES[usuario] === hashIntroducido) {
+                sessionStorage.setItem('upf_renovables_auth', 'granted');
+                cerrarModalRenovables();
+                window.location.href = 'BuscadorRenovables.html';
+            } else {
+                mostrarErrorR('Usuario o contraseña incorrectos.');
+                document.getElementById('inputPasswordR').value = '';
+                document.getElementById('inputPasswordR').focus();
+                btn.disabled = false;
+                btn.textContent = 'Acceder';
+            }
+        }
+
+        function mostrarErrorR(msg) {
+            const errorDiv = document.getElementById('mensajeErrorR');
+            errorDiv.textContent = msg;
+            errorDiv.style.display = 'block';
+        }
+
+        document.getElementById('modalRenovables').addEventListener('click', function(e) {
+            if (e.target === this) cerrarModalRenovables();
+        });
+    </script>
+
+</body>
+</html>

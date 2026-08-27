@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Máquinas</title>
+    <link rel="stylesheet" href="StyleBuscador.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- ── Guard de acceso ── -->
+    <script>
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const tieneId = params.has('id');
+            const autenticado = sessionStorage.getItem('upf_buscador_auth') === 'granted';
+
+            if (!autenticado) {
+                if (tieneId) {
+                    // Viene de un QR: mostrar modal en esta misma página al cargar
+                    window.addEventListener('DOMContentLoaded', function() {
+                        abrirModalQR();
+                    });
+                } else {
+                    // Acceso directo por URL sin QR: redirigir al inicio
+                    window.location.replace('index.html');
+                }
+            }
+        })();
+    </script>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Buscador de <span>Máquinas</span></div>
+    <ul>
+        <li class="nav-buscador-item"><a href="#buscador">Buscar</a></li>
+        <li class="nav-buscador-item"><a href="#resultados">Resultados</a></li>
+        <li><a href="index.html"><strong>Volver</strong></a></li>
+    </ul>
+</nav>
+
+<!-- ── Vista de ficha individual (acceso vía QR) ── -->
+<div id="vista-ficha" class="vista-ficha">
+    <div class="ficha-contenedor">
+        <a href="Buscador.html" class="ficha-volver">&larr; Ir al buscador completo</a>
+        <h1 class="ficha-titulo" id="ficha-titulo">Ficha técnica</h1>
+        <div id="ficha-card-container"></div>
+    </div>
+</div>
+
+<!-- Leyenda global -->
+<div class="leyenda">
+    <div class="leyenda-item"><span class="leyenda-dot ok"></span> Mantenimiento al día</div>
+    <div class="leyenda-item"><span class="leyenda-dot aviso"></span> Vence en ≤ 30 días</div>
+    <div class="leyenda-item"><span class="leyenda-dot vencido"></span> Mantenimiento vencido</div>
+    <div class="leyenda-item"><span class="leyenda-dot nd"></span> Sin fecha registrada</div>
+</div>
+
+<header class="hero">
+    <h1>Buscador de Máquinas</h1>
+    <p>Consulta la ficha técnica de cada equipo. El indicador de color refleja el estado actual de mantenimiento.</p>
+</header>
+
+<div class="contenedor">
+
+    <!-- Panel resumen clicable -->
+    <div class="panel-resumen" id="panel-resumen">
+        <div class="resumen-card vencido" data-filtro="vencido" onclick="filtrarPorEstado('vencido', this)">
+            <div class="resumen-numero" id="num-vencido">—</div>
+            <div class="resumen-label">⚠ Vencidos</div>
+        </div>
+        <div class="resumen-card aviso" data-filtro="aviso" onclick="filtrarPorEstado('aviso', this)">
+            <div class="resumen-numero" id="num-aviso">—</div>
+            <div class="resumen-label">⏰ Próximos 30 días</div>
+        </div>
+        <div class="resumen-card ok" data-filtro="ok" onclick="filtrarPorEstado('ok', this)">
+            <div class="resumen-numero" id="num-ok">—</div>
+            <div class="resumen-label">✓ Al día</div>
+        </div>
+        <div class="resumen-card nd" data-filtro="nd" onclick="filtrarPorEstado('nd', this)">
+            <div class="resumen-numero" id="num-nd">—</div>
+            <div class="resumen-label">— Sin fecha</div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <section id="buscador" class="bloque-buscador">
+        <h2>Seleccionar máquina</h2>
+        <div class="filtros-grid">
+            <div class="filtro-grupo">
+                <label for="sel-maquina">Máquina</label>
+                <select id="sel-maquina">
+                    <option value="">— Todas las máquinas —</option>
+                </select>
+            </div>
+            <div class="filtro-grupo">
+                <label for="input-busqueda">Búsqueda libre</label>
+                <input type="text" id="input-busqueda" placeholder="Ej: torno, fresadora, LAGUN…" autocomplete="off">
+            </div>
+            <button class="btn-buscar" id="btn-buscar" type="button">Buscar</button>
+        </div>
+        <p class="contador-resultados" id="contador"></p>
+    </section>
+
+    <!-- Resultados -->
+    <section id="resultados">
+        <h2 class="titulo-resultados">Resultados</h2>
+        <div class="area-resultados" id="area-resultados">
+            <div class="estado-vacio" id="estado-vacio">
+                <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+                    <circle cx="28" cy="28" r="18" stroke="#1e293b" stroke-width="4"/>
+                    <line x1="41" y1="41" x2="58" y2="58" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <p>Selecciona, busca o pulsa una tarjeta del resumen.</p>
+                <span>Los resultados aparecerán aquí.</span>
+            </div>
+            <div class="sin-resultados" id="sin-resultados">
+                <p>No se encontraron máquinas con ese criterio.</p>
+            </div>
+            <div class="grid-resultados" id="grid-resultados"></div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2026 Taller Mecánico · Universidad Rey Juan Carlos</p>
+</footer>
+
+<script src="scripts/Buscador.js"></script>
+
+    <!-- ── Modal de acceso para acceso vía QR ── -->
+    <div id="modalQR" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(17,24,39,0.85); z-index:2000; align-items:center; justify-content:center;">
+        <div style="background:#fff; border-radius:12px; padding:40px 36px; width:100%; max-width:400px; box-shadow:0 20px 60px rgba(0,0,0,0.3); font-family:'Inter',-apple-system,sans-serif; position:relative;">
+            <div style="text-align:center; margin-bottom:28px;">
+                <div style="width:52px; height:52px; background:#fef2f2; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 14px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <h2 style="font-size:1.25rem; font-weight:700; color:#111827; margin-bottom:6px;">Acceso restringido</h2>
+                <p style="font-size:0.875rem; color:#6b7280;">Introduce tus credenciales para ver la ficha de esta máquina.</p>
+            </div>
+            <div style="margin-bottom:16px;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#374151; margin-bottom:6px; letter-spacing:0.03em;">USUARIO</label>
+                <input id="qrInputUsuario" type="text" placeholder="Nombre de usuario" autocomplete="username"
+                    style="width:100%; padding:10px 14px; border:1.5px solid #e5e7eb; border-radius:8px; font-size:0.95rem; font-family:inherit; color:#111827; outline:none; box-sizing:border-box; transition:border-color .2s;"
+                    onfocus="this.style.borderColor='#dc2626'" onblur="this.style.borderColor='#e5e7eb'"
+                    onkeydown="if(event.key==='Enter') document.getElementById('qrInputPassword').focus()">
+            </div>
+            <div style="margin-bottom:22px;">
+                <label style="display:block; font-size:0.8rem; font-weight:600; color:#374151; margin-bottom:6px; letter-spacing:0.03em;">CONTRASEÑA</label>
+                <input id="qrInputPassword" type="password" placeholder="Contraseña" autocomplete="current-password"
+                    style="width:100%; padding:10px 14px; border:1.5px solid #e5e7eb; border-radius:8px; font-size:0.95rem; font-family:inherit; color:#111827; outline:none; box-sizing:border-box; transition:border-color .2s;"
+                    onfocus="this.style.borderColor='#dc2626'" onblur="this.style.borderColor='#e5e7eb'"
+                    onkeydown="if(event.key==='Enter') qrVerificarAcceso()">
+            </div>
+            <div id="qrMensajeError" style="display:none; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:10px 14px; margin-bottom:16px; font-size:0.875rem; color:#dc2626; text-align:center;"></div>
+            <button onclick="qrVerificarAcceso()" id="qrBtnAcceder"
+                style="width:100%; padding:12px; background:#dc2626; color:#fff; border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer; font-family:inherit; transition:background .2s;"
+                onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
+                Acceder
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ── Credenciales (mismos hashes que index.html) ───────────────────────
+        const QR_CREDENCIALES = {
+            "admin":    "a031671e1908f6db9d308aae3bd147f8beee5141e6a293854cdd78a0d271f3c1",
+            "profesor": "ac7fad88b6e85666ba6fbd7a4de57a17fc5dd77639f59a18be44ef057ee73231",
+            "taller":   "f327ad925efb1ad95d764dd3732a1ffad22bb5d18f5228d54a419ba14378b9c2"
+        };
+        // ─────────────────────────────────────────────────────────────────────
+
+        async function qrSha256(msg) {
+            const data = new TextEncoder().encode(msg);
+            const buf  = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+        }
+
+        function abrirModalQR() {
+            const modal = document.getElementById('modalQR');
+            modal.style.display = 'flex';
+            setTimeout(() => document.getElementById('qrInputUsuario').focus(), 50);
+        }
+
+        async function qrVerificarAcceso() {
+            const usuario  = document.getElementById('qrInputUsuario').value.trim().toLowerCase();
+            const password = document.getElementById('qrInputPassword').value;
+            const btn      = document.getElementById('qrBtnAcceder');
+            const errorDiv = document.getElementById('qrMensajeError');
+
+            if (!usuario || !password) {
+                errorDiv.textContent = 'Por favor, introduce usuario y contraseña.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Verificando...';
+
+            const hash = await qrSha256(usuario + ':' + password);
+
+            if (QR_CREDENCIALES[usuario] && QR_CREDENCIALES[usuario] === hash) {
+                sessionStorage.setItem('upf_buscador_auth', 'granted');
+                document.getElementById('modalQR').style.display = 'none';
+                // Ahora que está autenticado, lanzar la carga de datos
+                cargarExcel();
+            } else {
+                errorDiv.textContent = 'Usuario o contraseña incorrectos.';
+                errorDiv.style.display = 'block';
+                document.getElementById('qrInputPassword').value = '';
+                document.getElementById('qrInputPassword').focus();
+                btn.disabled = false;
+                btn.textContent = 'Acceder';
+            }
+        }
+    </script>
+
+</body>
+</html>
